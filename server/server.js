@@ -24,13 +24,13 @@ export const userSocketmap = {} //{userId:socketId}
 //Socket.io connection handler
 io.on("connection",(socket)=>{
     const userId = socket.handshake.query.userId;
-    console.log("User connected",userId);
+ 
     if(userId) userSocketmap[userId] = socket.id
 
     //emit online users to all connected client
     io.emit("getOnlineUsers",Object.keys(userSocketmap))
     socket.on("disconnect",()=>{
-        console.log("User Disconnected",userId)
+
         delete userSocketmap[userId]
         io.emit("getOnlineUsers",Object.keys(userSocketmap))
     })
@@ -49,7 +49,7 @@ app.use('/api/messages',MessageRouter)
 
 await connectDB()
 const PORT = process.env.PORT || 5000;
-if(process.env,NODE_ENV !== "production"){
+if(process.env.NODE_ENV !== "production"){
 server.listen(PORT,()=>{
     console.log(`Server is running on PORT:` +PORT)
 })
